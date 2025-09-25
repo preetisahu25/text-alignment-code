@@ -1,0 +1,39 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+void printLeft(string text, int width) {
+    cout << left << setw(width) << text << endl;
+}
+
+void printRight(string text, int width) {
+    cout << right << setw(width) << text << endl;
+}
+
+void printCenter(string text, int width) {
+    int space = (width - text.size()) / 2;
+    cout << setw(space + text.size()) << right << text
+         << setw(width - space - text.size()) << "" << endl;
+}
+
+int main() {
+    int width = 30;
+    string text;
+
+    cout << "Enter text: ";
+    getline(cin, text);
+
+    cout << "\n--- Text Alignment ---" << endl;
+
+    cout << "Left aligned:" << endl;
+    printLeft(text, width);
+
+    cout << "Right aligned:" << endl;
+    printRight(text, width);
+
+    cout << "Center aligned:" << endl;
+    printCenter(text, width);
+
+    return 0;
+}
